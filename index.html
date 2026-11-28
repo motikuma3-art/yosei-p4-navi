@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e16">
+<meta name="description" content="絶・妖星乱舞 P4 グランドクロス判定サポートツール">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>妖星 P4 NAVI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e16;--panel:#151b29;--panel2:#1c2435;--border:#2b3853;--muted:#9ba6bd;--text:#f3f5fb;--blue:#203c65;--blueBorder:#6698e6;--blueText:#e1edff;--green:#203a31;--greenBorder:#5b9278;--greenText:#e0f3e8;--red:#562631;--redBorder:#bd5668;--cyan:#193c51}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}.wrap{max-width:820px;margin:0 auto;padding:22px 18px calc(36px + env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 24px}.brand h1{font-size:23px;line-height:1.2;margin:0 0 5px;font-weight:850;letter-spacing:.02em}.sub{color:var(--muted);font-size:13px}.smallbtn{border:1px solid var(--border);background:#171e2d;color:#cbd4e6;border-radius:16px;padding:11px 14px;font-size:13px;font-weight:700;white-space:nowrap}.card{background:var(--panel);border:2px solid var(--border);border-radius:28px;padding:22px 20px;margin-bottom:12px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.cardhead h2{font-size:25px;margin:0;font-weight:850}.step{color:var(--muted);font-size:15px;font-weight:650}.section{margin-top:21px}.section:first-of-type{margin-top:0}.sectionTitle{color:#aab5ca;font-size:15px;font-weight:700;margin-bottom:10px}.choiceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{min-height:112px;background:var(--panel2);border:2px solid var(--border);border-radius:23px;color:var(--text);display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 10px;font-size:22px;font-weight:850;transition:.12s;cursor:pointer}.choice img{width:58px;height:64px;object-fit:contain;flex:none}.choice .truthIcon{width:66px;height:66px}.choice.selected{border-color:#78a9f5;background:#233c60;box-shadow:0 0 0 1px #78a9f544 inset}.choice.fire.selected{border-color:#df7a88;background:#482631}.choice.water.selected{border-color:#69c6e7;background:#1c3c51}.choice:focus-visible,.smallbtn:focus-visible{outline:3px solid #9bc5ff;outline-offset:3px}.fixedChoice{background:#1b3041;border:2px solid #41647d;border-radius:20px;padding:14px;display:flex;align-items:center;gap:14px;min-height:92px}.fixedChoice img{width:64px;height:70px;object-fit:contain}.fixedChoice strong{font-size:20px}.fixedChoice span{display:block;color:#a9c3d5;font-size:12px;margin-top:3px}.hint{font-size:13px;color:var(--muted);line-height:1.6;margin-top:17px}.footerActions{display:flex;gap:10px;margin-top:12px}.footerActions .smallbtn{flex:1}.primary{background:#263f67;border-color:#5f91df;color:#f3f7ff}.resultTitle{font-size:19px;font-weight:850;margin:24px 0 12px}.timeline{display:grid;gap:12px}.resultItem{background:#121927;border:2px solid #2b3853;border-radius:22px;padding:14px 16px;min-height:128px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:5px 12px;align-items:center}.resultItem.gc1{background:#172b46;border-color:#527fbd;color:var(--blueText)}.resultItem.gc2{background:#20382f;border-color:#527e69;color:var(--greenText)}.resultMeta{font-size:12px;font-weight:800;opacity:.78;grid-column:1/-1}.resultName{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800}.resultName img{width:42px;height:42px;object-fit:contain}.resultAction{font-size:24px;font-weight:900;text-align:right;line-height:1.2}.resultItem.chaos .resultAction{font-size:25px}.resultGroupLabel{font-size:13px;color:var(--muted);font-weight:750;margin:2px 0 0}.accelPanel{border:1px solid #49658a;background:#142238;border-radius:18px;padding:14px 15px;margin-top:12px}.accelPanel.gc2{border-color:#4e7965;background:#1b3028}.accelTitle{font-size:14px;font-weight:850;margin-bottom:10px}.accelRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #ffffff20;font-size:13px}.accelRow:first-of-type{border-top:0}.accelLabel{color:#cbd8ed;line-height:1.45}.accelPanel.gc2 .accelLabel{color:#c9e0d2}.accelAction{font-size:17px;font-weight:900;white-space:nowrap}.resultItem.gc1 .resultGroupLabel{color:#bdd7ff}.resultItem.gc2 .resultGroupLabel{color:#c4e4d2}.empty{display:none}.bottomNote{color:#8490a8;font-size:12px;text-align:center;margin-top:18px}
+@media(max-width:420px){.wrap{padding:20px 15px 30px}.card{padding:19px 16px;border-radius:25px}.choice{min-height:103px;font-size:19px;gap:8px}.choice img{width:50px;height:56px}.choice .truthIcon{width:58px;height:58px}.resultItem{padding:13px;min-height:118px}.resultAction{font-size:22px}.resultName{font-size:15px}.brand h1{font-size:21px}}
+
+/* v3: mobile-first, side-by-side result layout */
+.resultGroup{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:7px;border:3px solid var(--blueBorder);border-radius:18px;padding:8px;margin:7px 0 10px;background:#101827}
+.resultGroup.gc2{border-color:var(--greenBorder);background:#111d19}
+.resultGroupHead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:900;padding:0 2px 2px}
+.resultGroup.gc1 .resultGroupHead{color:#bdd7ff}.resultGroup.gc2 .resultGroupHead{color:#c4e4d2}
+.resultLeft{display:grid;gap:5px;align-content:start;min-width:0}
+.resultMini{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:4px;min-height:47px;padding:5px 6px;border-radius:10px;border:1px solid #527fbd;background:#172b46;color:var(--blueText);min-width:0}
+.resultGroup.gc2 .resultMini{background:#20382f;border-color:#527e69;color:var(--greenText)}
+.resultMini img{width:24px;height:26px;object-fit:contain}.resultMiniName{font-size:11px;font-weight:850;line-height:1.15;min-width:0;overflow-wrap:anywhere}.resultMiniAction{font-size:12px;font-weight:950;text-align:right;white-space:nowrap}
+.resultGroupLabel{display:none}.resultTitle{display:none}
+.accelPanel{margin:0;padding:7px;border-radius:12px;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.accelTitle{font-size:11px;line-height:1.2;margin-bottom:5px}
+.accelRow{display:block;padding:6px 0;font-size:10px;line-height:1.25}
+.accelLabel{display:block;font-size:10px;line-height:1.25}.accelAction{display:block;text-align:right;font-size:13px;line-height:1.2;margin-top:3px}
+.resultScreenCard{padding:10px 9px;border-radius:18px;margin-bottom:8px}
+.resultScreenCard .cardhead{margin-bottom:5px}.resultScreenCard .cardhead h2{font-size:17px}.resultScreenCard .step{font-size:11px}
+.resultScreenCard .footerActions{margin-top:7px}.resultScreenCard .smallbtn{padding:8px 10px;font-size:11px}
+@media(max-width:430px){
+ .wrap{padding:8px 8px 10px}.top{margin:0 0 7px;gap:6px}
+ .brand h1{font-size:17px;margin-bottom:2px}.sub{font-size:10px}
+ .smallbtn{border-radius:11px;padding:7px 9px;font-size:11px}
+ .resultScreenCard{padding:8px 7px}
+ .resultGroup{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:5px;padding:6px;border-width:2px;border-radius:14px;margin:5px 0 7px}
+ .resultGroupHead{font-size:11px}
+ .resultMini{grid-template-columns:21px minmax(0,1fr) auto;gap:3px;min-height:42px;padding:4px;border-radius:8px}
+ .resultMini img{width:20px;height:22px}.resultMiniName{font-size:10px}.resultMiniAction{font-size:10px}
+ .accelPanel{padding:6px 5px;border-radius:9px}.accelTitle{font-size:10px}
+ .accelLabel{font-size:9px}.accelAction{font-size:12px}
+ .resultScreenCard .footerActions{gap:5px}.resultScreenCard .smallbtn{font-size:10px;padding:7px 5px}
+ .bottomNote{font-size:9px;margin-top:4px}
+}
+@media(max-height:740px) and (max-width:430px){
+ .wrap{padding-top:5px}.top{margin-bottom:4px}.resultGroup{margin:4px 0 5px}
+ .resultMini{min-height:37px}.resultScreenCard{padding:6px}.resultScreenCard .cardhead{margin-bottom:3px}
+}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div class="brand"><h1>妖星 P4 NAVI</h1><div class="sub">グランドクロス判定サポートツール</div></div>
+ <button class="smallbtn" type="button" onclick="resetAll()">リセット</button>
+</header>
+<div id="app" aria-live="polite"></div>
+<div class="bottomNote">入力内容はこの画面を開いている間だけ保持されます。</div>
+</main>
+<script>
+const ASSET={truth:'truth_icon.png',lie:'lie_icon.png',tsunami:'chaos_tsunami.png',fire:'chaos_fire.png',water:'water.png',thunder:'fork.png',gaze:'curse.png'};
+const S={step:1,gc1:{ex:null,chaos:null,chaosTruth:null},gc2:{ex:null,chaos:null,chaosTruth:null},editing:false};
+const $=id=>document.getElementById(id);
+const opposite=x=>x==='fire'?'tsunami':'fire';
+const chaosName=x=>x==='fire'?'ほのお':'つなみ';
+const chaosAction=(type,truth)=>type==='fire'?(truth==='true'?'たけのこ':'ドーナツ'):(truth==='true'?'ドーナツ':'たけのこ');
+const truthLabel=v=>v==='true'?'本当':'嘘';
+function resetAll(){if(!confirm('入力内容をすべて消して最初に戻りますか？'))return;S.step=1;S.gc1={ex:null,chaos:null,chaosTruth:null};S.gc2={ex:null,chaos:null,chaosTruth:null};S.editing=false;render()}
+function setValue(gc,key,value){S[gc][key]=value;if(gc==='gc1'){S.gc2.chaos=S.gc1.chaos?opposite(S.gc1.chaos):null;}
+ if(gc==='gc1'&&ready(S.gc1)&&!S.editing){S.step=2;}
+ else if(gc==='gc2'&&ready(S.gc2)){S.step=3;S.editing=false;}
+ render();}
+function ready(g){return !!(g.ex&&g.chaos&&g.chaosTruth)}
+function goBack(){S.step=1;S.editing=true;render()}
+function continueAfterEdit(){if(ready(S.gc1)){S.gc2.chaos=opposite(S.gc1.chaos);S.step=2;S.editing=false;render()}}
+function img(src,cls=''){return `<img class="${cls}" src="${src}" alt="">`}
+function truthChoices(gc){const g=S[gc];return `<div class="choiceGrid"><button class="choice ${g.ex==='true'?'selected':''}" onclick="setValue('${gc}','ex','true')">${img(ASSET.truth,'truthIcon')}<span>本当</span></button><button class="choice ${g.ex==='false'?'selected':''}" onclick="setValue('${gc}','ex','false')">${img(ASSET.lie,'truthIcon')}<span>嘘</span></button></div>`}
+function chaosChoices(gc){const g=S[gc];if(gc==='gc2')return `<div class="fixedChoice">${img(ASSET[g.chaos]||ASSET.tsunami)}<div><strong>${g.chaos?chaosName(g.chaos):'1回目の選択後に自動決定'}</strong><span>GC1で選んだ属性の反対</span></div></div>`;
+ return `<div class="choiceGrid"><button class="choice water ${g.chaos==='tsunami'?'selected':''}" onclick="setValue('gc1','chaos','tsunami')">${img(ASSET.tsunami)}<span>つなみ</span></button><button class="choice fire ${g.chaos==='fire'?'selected':''}" onclick="setValue('gc1','chaos','fire')">${img(ASSET.fire)}<span>ほのお</span></button></div>`}
+function chaosTruthChoices(gc){const g=S[gc];return `<div class="choiceGrid"><button class="choice ${g.chaosTruth==='true'?'selected':''}" onclick="setValue('${gc}','chaosTruth','true')">${img(ASSET.truth,'truthIcon')}<span>本当</span></button><button class="choice ${g.chaosTruth==='false'?'selected':''}" onclick="setValue('${gc}','chaosTruth','false')">${img(ASSET.lie,'truthIcon')}<span>嘘</span></button></div>`}
+function inputScreen(n){const gc='gc'+n,g=S[gc];return `<section class="card"><div class="cardhead"><h2>${n===1?'1回目':'2回目'}のグランドクロス</h2><span class="step">STEP ${n}/2</span></div>
+ <div class="section"><div class="sectionTitle">① エクスデスの真偽</div>${truthChoices(gc)}</div>
+ <div class="section"><div class="sectionTitle">② カオスの属性</div>${chaosChoices(gc)}</div>
+ <div class="section"><div class="sectionTitle">③ カオスの真偽</div>${chaosTruthChoices(gc)}</div>
+ <div class="hint">${n===1?'3項目すべて選択すると、自動で2回目へ進みます。':'エクスデスとカオスの玉を選択すると、結果を表示します。'}</div>
+ ${n===2?`<div class="footerActions"><button class="smallbtn" onclick="goBack()">← 1回目を修正</button></div>`:''}
+ ${n===1&&S.editing?`<div class="footerActions"><button class="smallbtn primary" onclick="continueAfterEdit()" ${ready(g)?'':'disabled'}>修正を反映して2回目へ</button></div>`:''}
+ </section>`}
+function resultCard(gc,kind){const g=S[gc],is1=gc==='gc1',tone=is1?'gc1':'gc2';let name,icon,act;
+ if(kind==='element'){const lightning=g.ex==='true';name=lightning?'雷':'水';icon=lightning?ASSET.thunder:ASSET.water;act='離れる';}
+ if(kind==='gaze'){name='視線';icon=ASSET.gaze;act=g.ex==='true'?'見ない':'見る';}
+ if(kind==='chaos'){name=chaosName(g.chaos);icon=ASSET[g.chaos];act=chaosAction(g.chaos,g.chaosTruth);}
+ const sub=kind==='element'?(g.ex==='true'?'エクスデス：本当':'エクスデス：嘘'):kind==='gaze'?'エクスデスの視線判定':`${name}：${truthLabel(g.chaosTruth)}`;
+ return `<article class="resultItem ${tone} ${kind}"><div class="resultMeta">${is1?'1回目':'2回目'} · ${sub}</div><div class="resultName">${img(icon)}<span>${name}</span></div><div class="resultAction">${act}</div></article>`}
+function accelPanel(tone, timing){const first=timing==='early';const entries=first?[['1回目GCで早デバフが付いた場合',S.gc1],['2回目GCで早デバフが付いた場合',S.gc2]]:[['1回目GCで遅デバフが付いた場合',S.gc1],['2回目GCで遅デバフが付いた場合',S.gc2]];return `<section class="accelPanel ${tone}"><div class="accelTitle">加速度爆弾 · ${first?'早デバフ':'遅デバフ'}</div>${entries.map(([label,g])=>`<div class="accelRow"><span class="accelLabel">${label}</span><strong class="accelAction">${g.ex==='true'?'動かない':'動く'}</strong></div>`).join('')}</section>`}
+function resultMini(gc,kind){const g=S[gc];let name,icon,act;
+ if(kind==='element'){const lightning=g.ex==='true';name=lightning?'雷':'水';icon=lightning?ASSET.thunder:ASSET.water;act='離れる';}
+ if(kind==='gaze'){name='視線';icon=ASSET.gaze;act=g.ex==='true'?'見ない':'見る';}
+ if(kind==='chaos'){name=chaosName(g.chaos);icon=ASSET[g.chaos];act=chaosAction(g.chaos,g.chaosTruth);}
+ return `<div class="resultMini">${img(icon)}<span class="resultMiniName">${name}</span><strong class="resultMiniAction">${act}</strong></div>`}
+function resultGroup(gc){const is1=gc==='gc1',tone=is1?'gc1':'gc2';return `<section class="resultGroup ${tone}">
+ <div class="resultGroupHead"><span>${is1?'GC1・1回目':'GC2・2回目'}</span><span>${is1?'BLUE':'GREEN'}</span></div>
+ <div class="resultLeft">${resultMini(gc,'element')}${resultMini(gc,'gaze')}${resultMini(gc,'chaos')}</div>
+ ${accelPanel(tone,is1?'early':'late')}
+ </section>`}
+function results(){return `<section class="card resultScreenCard"><div class="cardhead"><h2>判定結果</h2><span class="step">RESULT</span></div>
+ ${resultGroup('gc1')}${resultGroup('gc2')}
+ <div class="footerActions"><button class="smallbtn" onclick="goBack()">← 入力を修正</button><button class="smallbtn primary" onclick="resetAll()">最初から</button></div></section>`;}
+function render(){const app=$('app');if(S.step===1)app.innerHTML=inputScreen(1);else if(S.step===2)app.innerHTML=inputScreen(2);else app.innerHTML=results();}
+render();
+</script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+</body></html>
