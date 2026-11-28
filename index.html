@@ -65,6 +65,38 @@
   .resultGroupHead{font-size:10.5px}
 }
 
+
+/* v5: compact, non-overlapping acceleration rows for mobile */
+@media(max-width:430px){
+  .resultGroup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .accelPanel{padding:6px 5px;justify-content:flex-start}
+  .accelTitle{font-size:10px;line-height:1.2;margin-bottom:4px}
+  .accelRow{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    column-gap:3px;
+    padding:5px 0;
+    font-size:10px;
+    line-height:1.2;
+  }
+  .accelLabel{
+    display:block;
+    min-width:0;
+    font-size:9px;
+    line-height:1.25;
+    overflow-wrap:anywhere;
+  }
+  .accelAction{
+    display:block;
+    margin:0;
+    text-align:right;
+    white-space:nowrap;
+    font-size:11px;
+    line-height:1.2;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -111,7 +143,7 @@ function resultCard(gc,kind){const g=S[gc],is1=gc==='gc1',tone=is1?'gc1':'gc2';l
  if(kind==='chaos'){name=chaosName(g.chaos);icon=ASSET[g.chaos];act=chaosAction(g.chaos,g.chaosTruth);}
  const sub=kind==='element'?(g.ex==='true'?'エクスデス：本当':'エクスデス：嘘'):kind==='gaze'?'エクスデスの視線判定':`${name}：${truthLabel(g.chaosTruth)}`;
  return `<article class="resultItem ${tone} ${kind}"><div class="resultMeta">${is1?'1回目':'2回目'} · ${sub}</div><div class="resultName">${img(icon)}<span>${name}</span></div><div class="resultAction">${act}</div></article>`}
-function accelPanel(tone, timing){const first=timing==='early';const entries=first?[['1回目GCで早デバフが付いた場合',S.gc1],['2回目GCで早デバフが付いた場合',S.gc2]]:[['1回目GCで遅デバフが付いた場合',S.gc1],['2回目GCで遅デバフが付いた場合',S.gc2]];return `<section class="accelPanel ${tone}"><div class="accelTitle">加速度爆弾 · ${first?'早デバフ':'遅デバフ'}</div>${entries.map(([label,g])=>`<div class="accelRow"><span class="accelLabel">${label}</span><strong class="accelAction">${g.ex==='true'?'動かない':'動く'}</strong></div>`).join('')}</section>`}
+function accelPanel(tone, timing){const first=timing==='early';const entries=first?[['1回目GCの早デバフ',S.gc1],['2回目GCの早デバフ',S.gc2]]:[['1回目GCの遅デバフ',S.gc1],['2回目GCの遅デバフ',S.gc2]];return `<section class="accelPanel ${tone}"><div class="accelTitle">加速度爆弾 · ${first?'早デバフ':'遅デバフ'}</div>${entries.map(([label,g])=>`<div class="accelRow"><span class="accelLabel">${label}</span><strong class="accelAction">${g.ex==='true'?'動かない':'動く'}</strong></div>`).join('')}</section>`}
 function resultMini(gc,kind){const g=S[gc];let name,icon,act;
  if(kind==='element'){const lightning=g.ex==='true';name=lightning?'雷':'水';icon=lightning?ASSET.thunder:ASSET.water;act='離れる';}
  if(kind==='gaze'){name='視線';icon=ASSET.gaze;act=g.ex==='true'?'見ない':'見る';}
