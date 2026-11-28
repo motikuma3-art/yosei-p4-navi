@@ -49,6 +49,22 @@
  .resultMini{min-height:37px}.resultScreenCard{padding:6px}.resultScreenCard .cardhead{margin-bottom:3px}
 }
 
+
+/* v4: wider result card, slightly calmer typography, no BLUE/GREEN labels */
+@media(max-width:430px){
+  .wrap{padding-left:5px;padding-right:5px}
+  .resultScreenCard{padding-left:5px;padding-right:5px}
+  .resultGroup{padding:5px;gap:4px}
+  .resultMini{grid-template-columns:20px minmax(0,1fr) auto;gap:3px;padding:4px 5px}
+  .resultMiniName{font-size:9.5px}
+  .resultMiniAction{font-size:10px}
+  .accelPanel{padding:6px 5px}
+  .accelTitle{font-size:9.5px}
+  .accelLabel{font-size:8.5px}
+  .accelAction{font-size:11px}
+  .resultGroupHead{font-size:10.5px}
+}
+
 </style>
 </head>
 <body>
@@ -102,7 +118,7 @@ function resultMini(gc,kind){const g=S[gc];let name,icon,act;
  if(kind==='chaos'){name=chaosName(g.chaos);icon=ASSET[g.chaos];act=chaosAction(g.chaos,g.chaosTruth);}
  return `<div class="resultMini">${img(icon)}<span class="resultMiniName">${name}</span><strong class="resultMiniAction">${act}</strong></div>`}
 function resultGroup(gc){const is1=gc==='gc1',tone=is1?'gc1':'gc2';return `<section class="resultGroup ${tone}">
- <div class="resultGroupHead"><span>${is1?'GC1・1回目':'GC2・2回目'}</span><span>${is1?'BLUE':'GREEN'}</span></div>
+ <div class="resultGroupHead"><span>${is1?'GC1・1回目':'GC2・2回目'}</span></div>
  <div class="resultLeft">${resultMini(gc,'element')}${resultMini(gc,'gaze')}${resultMini(gc,'chaos')}</div>
  ${accelPanel(tone,is1?'early':'late')}
  </section>`}
